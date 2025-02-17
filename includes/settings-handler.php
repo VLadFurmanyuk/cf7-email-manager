@@ -1,0 +1,120 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Handle saving settings for individual forms
+function arti_cf7_email_manager_handle_form_submission() {
+    if (
+        isset($_SERVER['REQUEST_METHOD']) && 'POST' === $_SERVER['REQUEST_METHOD']
+        && isset($_POST['arti_cf7_email_update'])
+    ) {
+        // Verify nonce for security
+        if (
+            !isset($_POST['arti_cf7_email_manager_nonce'])
+            || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['arti_cf7_email_manager_nonce'])), 'arti_cf7_email_manager_action')
+        ) {
+            wp_die(esc_html__('Security check failed.', 'cf7-email-manager'));
+        }
+
+        // Retrieve all Contact Form 7 forms
+        $forms_query = new WP_Query([
+            'post_type'      => 'wpcf7_contact_form',
+            'posts_per_page' => -1,
+            'fields'         => 'ids',
+        ]);
+        $forms = $forms_query->posts;
+
+        // Get global email and email to remove from request
+        $global_email = isset($_POST['arti_cf7_global_email'])
+            ? sanitize_email(wp_unslash($_POST['arti_cf7_global_email']))
+            : '';
+        $remove_email = isset($_POST['arti_cf7_remove_email'])
+            ? sanitize_email(wp_unslash($_POST['arti_cf7_remove_email']))
+            : '';
+
+        // Retrieve individual form emails safely
+        $form_emails_sanitized = [];
+        $form_emails_input = filter_input(INPUT_POST, 'arti_cf7_email', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY);
+        if (is_array($form_emails_input)) {
+            foreach ($form_emails_input as $form_id => $emails) {
+                // Sanitize form ID
+                $sanitized_form_id = sanitize_text_field($form_id);
+                // Unslash and sanitize email string
+                $emails_unslashed = wp_unslash($emails);
+                $sanitized_emails = sanitize_text_field($emails_unslashed);
+                $form_emails_sanitized[$sanitized_form_id] = $sanitized_emails;
+            }
+        }
+
+        // Loop through all forms
+        foreach ($forms as $form_id) {
+            $form_object = wpcf7_contact_form($form_id);
+            
+            if (!$form_object) {
+                continue;
+            }
+
+            // Retrieve current email settings
+            $mail_config = $form_object->prop('mail');
+            
+            if (!is_array($mail_config)) {
+                continue;
+            }
+
+            $current_emails = isset($mail_config['recipient'])
+                ? explode(',', $mail_config['recipient'])
+                : [];
+            
+            // Trim whitespace from emails
+            $current_emails = array_map('trim', $current_emails);
+
+            // Update emails for the specific form
+            if (isset($form_emails_sanitized[$form_id])) {
+                $new_emails_str = $form_emails_sanitized[$form_id];
+
+                // Convert string to array, trim, and sanitize emails
+                $new_emails = array_map('trim', explode(',', $new_emails_str));
+                $new_emails = array_filter(array_map('sanitize_email', $new_emails)); // Remove empty values
+
+                // Replace current emails with new ones
+                $current_emails = $new_emails;
+            }
+
+            // Add global email if it does not exist
+            if (!empty($global_email) && !in_array($global_email, $current_emails, true)) {
+                $current_emails[] = $global_email;
+            }
+
+            // Remove email if it exists
+            if (!empty($remove_email)) {
+                $current_emails = array_filter($current_emails, function($email) use ($remove_email) {
+                    return $email !== $remove_email;
+                });
+            }
+
+            // Remove duplicates
+            $current_emails = array_unique($current_emails);
+
+            // Convert email array back to a comma-separated string
+            $mail_config['recipient'] = implode(', ', $current_emails);
+
+            // Update form mail properties
+            $form_object->set_properties(['mail' => $mail_config]);
+
+            // Save form settings
+            $form_object->save();
+        }
+
+        // Redirect back to the settings page
+        if (isset($_SERVER['HTTP_REFERER'])) {
+            $referer = esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER']));
+            wp_redirect(add_query_arg(['updated' => 'true'], $referer));
+            exit;
+        } else {
+            wp_redirect(home_url());
+            exit;
+        }
+    }
+}
+add_action('admin_init', 'arti_cf7_email_manager_handle_form_submission');
