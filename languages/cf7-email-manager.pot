@@ -14,18 +14,99 @@ msgstr ""
 "X-Poedit-Basepath: ../\n"
 "X-Poedit-SearchPath-0: .\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"POT-Creation-Date: 2024-12-18 16:10+0000"
-"X-Domain: cf7-email-manager"
-#. Author of the plugin
-msgid "Artilab"
+"POT-Creation-Date: 2025-02-22 13:00+0000"
+
+#. Description of the plugin
+msgid ""
+"An addon for Contact Form 7 that allows managing email recipients with "
+"custom settings."
 msgstr ""
 
-#. Author URI of the plugin
-msgid "https://artilab.pro/"
+#. Author of the plugin
+msgid "Artilab"
 msgstr ""
 
 #. Name of the plugin
 msgid "CF7 Email Manager"
 msgstr ""
 
+#: cf7-email-manager.php:34
+msgid "CF7 Email Manager requires Contact Form 7 to be installed and active."
+msgstr ""
 
+#: cf7-email-manager.php:49
+msgid ""
+"CF7 Email Manager requires Contact Form 7. Please install and activate it."
+msgstr ""
+
+#. Parent menu slug (Contact Form 7)
+#: includes/admin-page.php:12
+msgid "CF7 Email Settings"
+msgstr ""
+
+#: includes/admin-page.php:47
+msgid "Email for all forms"
+msgstr ""
+
+#. Page title
+#: includes/admin-page.php:13
+msgid "Email Settings"
+msgstr ""
+
+#: includes/admin-page.php:37
+msgid "Email Settings for Contact Form 7"
+msgstr ""
+
+#: includes/admin-page.php:59
+msgid "Email to Remove"
+msgstr ""
+
+#: includes/admin-page.php:63
+msgid "Email to remove from all forms"
+msgstr ""
+
+#: includes/admin-page.php:75
+msgid "Emails for each form"
+msgstr ""
+
+#: includes/admin-page.php:92
+msgid "Enter email addresses separated by commas."
+msgstr ""
+
+#: includes/admin-page.php:42
+msgid "Global Email"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://artilab.pro/"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://artilab.pro/cf7-email-manager"
+msgstr ""
+
+#: includes/admin-page.php:68
+msgid "If this email exists in forms, it will be removed after saving."
+msgstr ""
+
+#: cf7-email-manager.php:53
+msgid "Install Contact Form 7"
+msgstr ""
+
+#: cf7-email-manager.php:35
+msgid "Plugin Activation Error"
+msgstr ""
+
+#: includes/settings-handler.php:17
+msgid "Security check failed."
+msgstr ""
+
+#: includes/admin-page.php:52
+msgid ""
+"This email will be added to all CF7 forms and the field will be cleared "
+"after saving."
+msgstr ""
+
+#: includes/admin-page.php:99
+msgid "Update Email Addresses"
+msgstr ""
