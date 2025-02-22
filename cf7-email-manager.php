@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: CF7 Email Manager
- * Plugin URI: https://artilab.pro/cf7-email-manager
+ * Plugin URI: https://artilab.pro/
  * Description: An addon for Contact Form 7 that allows managing email recipients with custom settings.
  * Version: 1.0.0
  * Requires at least: 5.0
