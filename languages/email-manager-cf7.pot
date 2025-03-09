@@ -27,16 +27,16 @@ msgid "Artilab"
 msgstr ""
 
 #. Name of the plugin
-msgid "CF7 Email Manager"
+msgid "Email Manager for Contact Form 7"
 msgstr ""
 
 #: cf7-email-manager.php:34
-msgid "CF7 Email Manager requires Contact Form 7 to be installed and active."
+msgid "Email Manager for Contact Form 7 requires Contact Form 7 to be installed and active."
 msgstr ""
 
 #: cf7-email-manager.php:49
 msgid ""
-"CF7 Email Manager requires Contact Form 7. Please install and activate it."
+"Email Manager for Contact Form 7 requires Contact Form 7. Please install and activate it."
 msgstr ""
 
 #. Parent menu slug (Contact Form 7)

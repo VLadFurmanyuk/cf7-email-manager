@@ -14,7 +14,7 @@ function arti_cf7_email_manager_handle_form_submission() {
             !isset($_POST['arti_cf7_email_manager_nonce'])
             || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['arti_cf7_email_manager_nonce'])), 'arti_cf7_email_manager_action')
         ) {
-            wp_die(esc_html__('Security check failed.', 'cf7-email-manager'));
+            wp_die(esc_html__('Security check failed.', 'email-manager-cf7'));
         }
 
         // Retrieve all Contact Form 7 forms

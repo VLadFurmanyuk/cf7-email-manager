@@ -9,10 +9,10 @@ function arti_cf7_email_manager_add_submenu()
 {
     add_submenu_page(
         'wpcf7', // Parent menu slug (Contact Form 7)
-        __('CF7 Email Settings', 'cf7-email-manager'), // Page title
-        __('Email Settings', 'cf7-email-manager'), // Menu title
+        __('CF7 Email Settings', 'email-manager-cf7'), // Page title
+        __('Email Settings', 'email-manager-cf7'), // Menu title
         'manage_options', // Capability required to access the menu
-        'cf7-email-manager', // Menu slug
+        'email-manager-cf7', // Menu slug
         'arti_cf7_email_manager_settings_page' // Callback function to display the settings page
     );
 }
@@ -34,45 +34,45 @@ function arti_cf7_email_manager_settings_page()
 <div class="wrap">
   <div class="contact-form-editor-panel">
     <div class="contact-form-editor-box-mail">
-      <h1><?php esc_html_e('Email Settings for Contact Form 7', 'cf7-email-manager'); ?></h1>
+      <h1><?php esc_html_e('Email Settings for Contact Form 7', 'email-manager-cf7'); ?></h1>
       <form method="post" action="">
         <?php wp_nonce_field('arti_cf7_email_manager_action', 'arti_cf7_email_manager_nonce'); ?>
 
         <!-- Global Email Section -->
-        <h2><?php esc_html_e('Global Email', 'cf7-email-manager'); ?></h2>
+        <h2><?php esc_html_e('Global Email', 'email-manager-cf7'); ?></h2>
         <fieldset>
           <table class="form-table">
             <tr>
               <th scope="row"><label
-                  for="arti_cf7_global_email"><?php esc_html_e('Email for all forms', 'cf7-email-manager'); ?></label>
+                  for="arti_cf7_global_email"><?php esc_html_e('Email for all forms', 'email-manager-cf7'); ?></label>
               </th>
               <td>
                 <input type="email" name="arti_cf7_global_email" class="large-text code">
                 <p class="description">
-                  <?php esc_html_e('This email will be added to all CF7 forms and the field will be cleared after saving.', 'cf7-email-manager'); ?>
+                  <?php esc_html_e('This email will be added to all CF7 forms and the field will be cleared after saving.', 'email-manager-cf7'); ?>
                 </p>
               </td>
             </tr>
           </table>
 
           <!-- Remove Email Section -->
-          <h2><?php esc_html_e('Email to Remove', 'cf7-email-manager'); ?></h2>
+          <h2><?php esc_html_e('Email to Remove', 'email-manager-cf7'); ?></h2>
           <table class="form-table">
             <tr>
               <th scope="row"><label
-                  for="arti_cf7_remove_email"><?php esc_html_e('Email to remove from all forms', 'cf7-email-manager'); ?></label>
+                  for="arti_cf7_remove_email"><?php esc_html_e('Email to remove from all forms', 'email-manager-cf7'); ?></label>
               </th>
               <td>
                 <input type="email" name="arti_cf7_remove_email" class="large-text code">
                 <p class="description">
-                  <?php esc_html_e('If this email exists in forms, it will be removed after saving.', 'cf7-email-manager'); ?>
+                  <?php esc_html_e('If this email exists in forms, it will be removed after saving.', 'email-manager-cf7'); ?>
                 </p>
               </td>
             </tr>
           </table>
 
           <!-- Individual Form Email Settings -->
-          <h2><?php esc_html_e('Emails for each form', 'cf7-email-manager'); ?></h2>
+          <h2><?php esc_html_e('Emails for each form', 'email-manager-cf7'); ?></h2>
           <table class="form-table">
             <tbody>
               <?php foreach ($forms as $form_id): 
@@ -89,14 +89,14 @@ function arti_cf7_email_manager_settings_page()
                     id="arti_cf7_email_<?php echo esc_attr($form_id); ?>"
                     value="<?php echo esc_attr($current_emails); ?>" class="large-text code">
                   <p class="description">
-                    <?php esc_html_e('Enter email addresses separated by commas.', 'cf7-email-manager'); ?></p>
+                    <?php esc_html_e('Enter email addresses separated by commas.', 'email-manager-cf7'); ?></p>
                 </td>
               </tr>
               <?php endforeach; ?>
             </tbody>
           </table>
         </fieldset>
-        <?php submit_button(__('Update Email Addresses', 'cf7-email-manager'), 'primary', 'arti_cf7_email_update'); ?>
+        <?php submit_button(__('Update Email Addresses', 'email-manager-cf7'), 'primary', 'arti_cf7_email_update'); ?>
       </form>
     </div>
   </div>

@@ -1,6 +1,6 @@
-=== CF7 Email Manager ===
+=== Email Manager for Contact Form 7 ===
 Contributors:      artilab
-Tags: contact form 7, cf7 email manager, cf7, cf7 addon, cf7 recipient manager
+Tags: contact form 7, Email Manager, cf7, cf7 addon, cf7 recipient manager
 Requires at least: 5.0
 Tested up to:      6.7
 Requires PHP:      7.4
@@ -8,7 +8,7 @@ Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-**CF7 Email Manager** is a WordPress plugin that allows you to manage email recipients for Contact Form 7 forms from a single settings page.
+**Email Manager for Contact Form 7** is a WordPress plugin that allows you to manage email recipients for forms from a single settings page.
 
 == Description ==
 
@@ -22,7 +22,7 @@ This plugin simplifies email management in CF7, making it easy to add, remove, a
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/cf7-email-manager` directory or install it directly from the WordPress Plugin Repository.
+1. Upload the plugin files to the `/wp-content/plugins/email-manager-cf7` directory or install it directly from the WordPress Plugin Repository.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 3. Navigate to "Contact > Email Settings" in the WordPress admin panel to configure the email addresses.
 

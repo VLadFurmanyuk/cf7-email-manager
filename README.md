@@ -1,6 +1,6 @@
-# CF7 Email Manager
+# Email Manager for Contact Form 7
 
-**CF7 Email Manager** is a WordPress plugin that allows you to manage email recipients for Contact Form 7 forms from a single settings page.
+**Email Manager for Contact Form 7** is a WordPress plugin that allows you to manage email recipients for forms from a single settings page.
 
 ## Features
 
@@ -13,7 +13,7 @@
 ## Installation
 
 1. Download the plugin or install it directly from the WordPress Plugin Repository.
-2. Upload the plugin to the `/wp-content/plugins/cf7-email-manager` directory.
+2. Upload the plugin to the `/wp-content/plugins/email-manager-cf7` directory.
 3. Activate the plugin through the 'Plugins' menu in WordPress.
 4. Go to "Contact > Email Settings" to configure email recipients.
 
