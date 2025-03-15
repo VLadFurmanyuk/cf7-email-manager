@@ -20,16 +20,16 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ARTI_CF7_EMAIL_MANAGER_PLUGIN', __FILE__);
-define('ARTI_CF7_EMAIL_MANAGER_PATH', plugin_dir_path(__FILE__));
+define('ARTI_EMAIL_MANAGER_CF7_PLUGIN', __FILE__);
+define('ARTI_EMAIL_MANAGER_CF7_PATH', plugin_dir_path(__FILE__));
 
 /**
  * Check CF7 dependency on plugin activation.
  */
-function arti_cf7_email_manager_check_dependency()
+function emancf7_email_manager_check_dependency()
 {
     if (!function_exists('wpcf7')) {
-        deactivate_plugins(plugin_basename(ARTI_CF7_EMAIL_MANAGER_PLUGIN));
+        deactivate_plugins(plugin_basename(ARTI_EMAIL_MANAGER_CF7_PLUGIN));
         wp_die(
             esc_html__('Email Manager for Contact Form 7 requires Contact Form 7 to be installed and active.', 'email-manager-cf7'),
             esc_html__('Plugin Activation Error', 'email-manager-cf7'),
@@ -37,12 +37,12 @@ function arti_cf7_email_manager_check_dependency()
         );
     }
 }
-register_activation_hook(ARTI_CF7_EMAIL_MANAGER_PLUGIN, 'arti_cf7_email_manager_check_dependency');
+register_activation_hook(ARTI_EMAIL_MANAGER_CF7_PLUGIN, 'emancf7_email_manager_check_dependency');
 
 /**
  * Show admin notice if CF7 is not active.
  */
-function arti_cf7_email_manager_admin_notice()
+function emancf7_email_manager_admin_notice()
 {
     if (!function_exists('wpcf7')) {
         echo '<div class="notice notice-error"><p>';
@@ -56,18 +56,18 @@ function arti_cf7_email_manager_admin_notice()
         echo '</p></div>';
     }
 }
-add_action('admin_notices', 'arti_cf7_email_manager_admin_notice');
+add_action('admin_notices', 'emancf7_email_manager_admin_notice');
 
 /**
  * Load plugin files only if CF7 is active.
  */
-function arti_cf7_email_manager_init()
+function emancf7_email_manager_init()
 {
     if (!function_exists('wpcf7')) {
         return;
     }
 
-    require_once ARTI_CF7_EMAIL_MANAGER_PATH . 'includes/admin-page.php';
-    require_once ARTI_CF7_EMAIL_MANAGER_PATH . 'includes/settings-handler.php';
+    require_once ARTI_EMAIL_MANAGER_CF7_PATH . 'includes/admin-page.php';
+    require_once ARTI_EMAIL_MANAGER_CF7_PATH . 'includes/settings-handler.php';
 }
-add_action('plugins_loaded', 'arti_cf7_email_manager_init');
+add_action('plugins_loaded', 'emancf7_email_manager_init');

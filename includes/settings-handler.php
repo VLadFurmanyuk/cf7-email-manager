@@ -4,15 +4,15 @@ if (!defined('ABSPATH')) {
 }
 
 // Handle saving settings for individual forms
-function arti_cf7_email_manager_handle_form_submission() {
+function emancf7_email_manager_handle_form_submission() {
     if (
         isset($_SERVER['REQUEST_METHOD']) && 'POST' === $_SERVER['REQUEST_METHOD']
-        && isset($_POST['arti_cf7_email_update'])
+        && isset($_POST['emancf7_email_update'])
     ) {
         // Verify nonce for security
         if (
-            !isset($_POST['arti_cf7_email_manager_nonce'])
-            || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['arti_cf7_email_manager_nonce'])), 'arti_cf7_email_manager_action')
+            !isset($_POST['emancf7_email_manager_nonce'])
+            || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['emancf7_email_manager_nonce'])), 'emancf7_email_manager_action')
         ) {
             wp_die(esc_html__('Security check failed.', 'email-manager-cf7'));
         }
@@ -26,11 +26,11 @@ function arti_cf7_email_manager_handle_form_submission() {
         $forms = $forms_query->posts;
 
         // Get global email and email to remove from request
-        $global_email = isset($_POST['arti_cf7_global_email'])
-            ? sanitize_email(wp_unslash($_POST['arti_cf7_global_email']))
+        $global_email = isset($_POST['emancf7_global_email'])
+            ? sanitize_email(wp_unslash($_POST['emancf7_global_email']))
             : '';
-        $remove_email = isset($_POST['arti_cf7_remove_email'])
-            ? sanitize_email(wp_unslash($_POST['arti_cf7_remove_email']))
+        $remove_email = isset($_POST['emancf7_remove_email'])
+            ? sanitize_email(wp_unslash($_POST['emancf7_remove_email']))
             : '';
 
         // Sanitize form emails
@@ -40,9 +40,9 @@ function arti_cf7_email_manager_handle_form_submission() {
         $safe_post_data = wp_unslash($_POST);
 
         // Check if our form data exists and is an array
-        if (isset($safe_post_data['arti_cf7_email']) && is_array($safe_post_data['arti_cf7_email'])) {
+        if (isset($safe_post_data['emancf7_email']) && is_array($safe_post_data['emancf7_email'])) {
             // Process each item
-            foreach ($safe_post_data['arti_cf7_email'] as $form_id => $emails) {
+            foreach ($safe_post_data['emancf7_email'] as $form_id => $emails) {
                 // Sanitize form ID (already unslashed)
                 $sanitized_form_id = sanitize_text_field($form_id);
                 
@@ -124,4 +124,4 @@ function arti_cf7_email_manager_handle_form_submission() {
         }
     }
 }
-add_action('admin_init', 'arti_cf7_email_manager_handle_form_submission');
+add_action('admin_init', 'emancf7_email_manager_handle_form_submission');
