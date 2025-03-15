@@ -9,6 +9,7 @@
  * Author URI: https://artilab.pro/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires Plugins: contact-form-7
  * Text Domain: email-manager-cf7
  * Domain Path: /languages/
  * Tags: contact form 7, Email Manager, cf7, cf7 addon, cf7 recipient manager
@@ -70,12 +71,3 @@ function arti_cf7_email_manager_init()
     require_once ARTI_CF7_EMAIL_MANAGER_PATH . 'includes/settings-handler.php';
 }
 add_action('plugins_loaded', 'arti_cf7_email_manager_init');
-
-/**
- * Load plugin text domain for translations.
- */
-function arti_cf7_email_manager_load_textdomain()
-{
-    load_plugin_textdomain('email-manager-cf7', false, dirname(plugin_basename(ARTI_CF7_EMAIL_MANAGER_PLUGIN)) . '/languages/');
-}
-add_action('init', 'arti_cf7_email_manager_load_textdomain', 5);

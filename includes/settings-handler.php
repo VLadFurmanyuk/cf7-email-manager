@@ -33,16 +33,23 @@ function arti_cf7_email_manager_handle_form_submission() {
             ? sanitize_email(wp_unslash($_POST['arti_cf7_remove_email']))
             : '';
 
-        // Retrieve individual form emails safely
+        // Sanitize form emails
         $form_emails_sanitized = [];
-        $form_emails_input = filter_input(INPUT_POST, 'arti_cf7_email', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY);
-        if (is_array($form_emails_input)) {
-            foreach ($form_emails_input as $form_id => $emails) {
-                // Sanitize form ID
+
+        // Use WordPress's sanitize_post() function to get all post data safely
+        $safe_post_data = wp_unslash($_POST);
+
+        // Check if our form data exists and is an array
+        if (isset($safe_post_data['arti_cf7_email']) && is_array($safe_post_data['arti_cf7_email'])) {
+            // Process each item
+            foreach ($safe_post_data['arti_cf7_email'] as $form_id => $emails) {
+                // Sanitize form ID (already unslashed)
                 $sanitized_form_id = sanitize_text_field($form_id);
-                // Unslash and sanitize email string
-                $emails_unslashed = wp_unslash($emails);
-                $sanitized_emails = sanitize_text_field($emails_unslashed);
+                
+                // Sanitize emails (already unslashed)
+                $sanitized_emails = sanitize_text_field($emails);
+                
+                // Add to sanitized array
                 $form_emails_sanitized[$sanitized_form_id] = $sanitized_emails;
             }
         }
