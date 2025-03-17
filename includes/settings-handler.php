@@ -61,8 +61,7 @@ function emancf7_email_manager_handle_form_submission() {
         // Sanitize form emails
         $form_emails_sanitized = [];
 
-        // Use WordPress's sanitize_post() function to get all post data safely
-        
+        // Use 's sanitize function to recursively sanitize all data
         $safe_post_data = emancf7_sanitize_post_data(wp_unslash($_POST));
 
         // Check if our form data exists and is an array
