@@ -3,6 +3,31 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+function emancf7_sanitize_post_data($data) {
+    $sanitized_data = [];
+    
+    foreach ($data as $key => $value) {
+        // Sanitize based on type
+        if (is_array($value)) {
+            // Recursively sanitize arrays
+            $sanitized_data[$key] = emancf7_sanitize_post_data($value);
+        } elseif (strpos($key, 'email') !== false) {
+            // Email fields
+            $sanitized_data[$key] = sanitize_email($value);
+        } elseif (is_numeric($value)) {
+            // Numeric values
+            $sanitized_data[$key] = intval($value);
+        } else {
+            // Default to sanitize_text_field for everything else
+            $sanitized_data[$key] = sanitize_text_field($value);
+        }
+    }
+    
+    return $sanitized_data;
+}
+
+
+
 // Handle saving settings for individual forms
 function emancf7_email_manager_handle_form_submission() {
     if (
@@ -37,7 +62,8 @@ function emancf7_email_manager_handle_form_submission() {
         $form_emails_sanitized = [];
 
         // Use WordPress's sanitize_post() function to get all post data safely
-        $safe_post_data = wp_unslash($_POST);
+        
+        $safe_post_data = emancf7_sanitize_post_data(wp_unslash($_POST));
 
         // Check if our form data exists and is an array
         if (isset($safe_post_data['emancf7_email']) && is_array($safe_post_data['emancf7_email'])) {
