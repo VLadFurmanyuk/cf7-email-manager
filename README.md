@@ -38,6 +38,9 @@ This plugin modifies core CF7 settings, so it should be compatible with most add
 
 ## Changelog
 
+### 1.0.1
+- Tested compatibility with WordPress 6.8
+
 ### 1.0.0
 - Initial release with global email addition, email removal, and per-form email editing.
 

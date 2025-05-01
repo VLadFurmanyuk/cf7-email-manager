@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Email Manager for Contact Form 7
  * Description: An addon for Contact Form 7 that allows managing email recipients with custom settings.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: Artilab

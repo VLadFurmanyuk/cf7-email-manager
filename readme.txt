@@ -1,10 +1,10 @@
 === Email Manager for Contact Form 7 ===
 Contributors:      artilab
-Tags: contact form 7, Email Manager, cf7, cf7 addon, cf7 recipient manager
+Tags: contact form 7, Email Manager, cf7, cf7 recipient manager
 Requires at least: 5.0
-Tested up to:      6.7
+Tested up to:      6.8
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ Yes, you can add multiple email addresses separated by commas.
 The plugin modifies the core mail recipient settings of CF7, so it should work fine with most add-ons. However, it’s recommended to test for compatibility.
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested compatibility with WordPress 6.8 *
 
 = 1.0.0 =
 * Initial release with global email addition, email removal, and per-form email editing features.
