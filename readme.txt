@@ -40,7 +40,7 @@ The plugin modifies the core mail recipient settings of CF7, so it should work f
 == Changelog ==
 
 = 1.0.1 =
-* Tested compatibility with WordPress 6.8 *
+* Tested compatibility with WordPress 6.8 
 
 = 1.0.0 =
 * Initial release with global email addition, email removal, and per-form email editing features.
